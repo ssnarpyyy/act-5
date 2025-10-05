@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - GreenShot Billiard Hall</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/jquery.validation/1.19.5/jquery.validate.min.js"></script>
+</head>
+<body class="login-page">
+  <div class="container">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="password">Password:</label>
+      <div class="password-wrapper">
+        <input type="password" id="password" name="password" required minlength="5">
+        <button type="button" class="toggle-pass" onclick="togglePassword('password', this)">👁️</button>
+      </div>
+
+      <label for="confirmPassword">Confirm Password:</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" required>
+
+      <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="index.html">Login here</a></p>
+  </div>
+
+<script>
+function togglePassword(id, el) {
+  const input = document.getElementById(id);
+  input.type = input.type === "password" ? "text" : "password";
+}
+
+$(document).ready(function() {
+  $("#registerForm").validate({
+    rules: {
+      name: { required: true, minlength: 2 },
+      email: { required: true, email: true },
+      password: { required: true, minlength: 5 },
+      confirmPassword: { required: true, equalTo: "#password" }
+    },
+    messages: {
+      name: "Please enter your name.",
+      email: { required: "Please enter your email.", email: "Enter a valid email address." },
+      password: { required: "Please provide a password.", minlength: "Your password must be at least 5 characters long." },
+      confirmPassword: { required: "Please confirm your password.", equalTo: "Passwords do not match!" }
+    },
+    submitHandler: function(form) {
+      const name = $("#name").val();
+      const email = $("#email").val();
+      const password = $("#password").val();
+      const userData = { name, email, password };
+      localStorage.setItem("registeredUser", JSON.stringify(userData));
+      alert("✅ Account registered successfully! Redirecting to login page...");
+      window.location.href = "index.html";
+    }
+  });
+});
+</script>
+</body>
+</html>

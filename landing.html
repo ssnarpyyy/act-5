@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome - GreenShot Billiard Hall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+  <div class="container">
+    <h2 id="welcomeMsg">Welcome to GreenShot Billiard Hall!</h2>
+    <p>Enjoy your time and aim for the perfect shot 🎱</p>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+<script>
+const username = sessionStorage.getItem("username");
+const welcomeMsg = document.getElementById("welcomeMsg");
+
+if (username === "admin") {
+  welcomeMsg.textContent = `Welcome, ${username}! 🎱`;
+} else {
+  window.location.href = "index.html";
+}
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  sessionStorage.clear();
+  window.location.href = "index.html";
+});
+</script>
+</body>
+</html>
